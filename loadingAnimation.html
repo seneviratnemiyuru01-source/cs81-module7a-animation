@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading Animation Simulator</title>
+</head>
+<body style="font-family: monospace; text-align: center; padding-top: 100px; background-color: #f4f4f4;">
+
+  <div id="loader" style="font-size: 2rem; margin-bottom: 20px;">Loading...</div>
+  <div id="status">Please wait</div>
+
+  <script>
+    function runLoadingAnimation() {
+        // Gets the loading animation element 
+      const loader = document.getElementById("loader");
+      // Gets the status message 
+      const status = document.getElementById("status");
+
+      // Stores each frame of the animation 
+      const frames = ["⏳", "⌛", ".", "..", "..."];
+      // Starts at the first frame 
+      let index = 0;
+      // Counts how many complete loops happened 
+      let cycleCount = 0;
+      // Maximum number of loops 
+      const maxCycles = 10;
+      
+      // Runs every 500 milliseconds 
+      const interval = setInterval(() => {
+        // Updates the emoji shown on the page 
+        loader.textContent = frames[index % frames.length];
+        // Moves to the next frame 
+        index++;
+        
+        // Counts one full cycle 
+        if (index % frames.length === 0) {
+          cycleCount++;
+        }
+
+        // Stops the animation 
+        if (cycleCount >= maxCycles) {
+          clearInterval(interval);
+          loader.textContent = "✅";
+          // Shows completion message 
+          status.textContent = "Done!";
+        }
+      }, 500);
+    }
+
+    // Future idea:
+    // Add background music while loading animation is being run. 
+
+    // New feature 
+
+    document.body.style.backgroundColor = "lightblue";
+
+    runLoadingAnimation();
+  </script>
+
+</body>
+</html>
