@@ -1,6 +1,6 @@
 1. What part of the code was most confusing and why?
 
-The most confusing part was to understand how setInterval repeatedly executes the function until clearInterval terminates it. 
+The most confusing part was to understand how setInterval repeatedly executes the function until clearInterval terminates it. It was worth learning nevertheless.  
 
 2. How does the animation help visualize asynchronous behavior?
 
